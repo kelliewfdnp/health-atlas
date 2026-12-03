@@ -7,9 +7,9 @@
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#FAF8F5;--fg:#1C1917;--mut:#57534E;--card:#fff;--line:#E8DCC8;--soft:#F3EDE2;--gold:#B08B48;--gold2:#C3A062;--hd:rgba(255,255,255,.92);--wine:#7A1C2E;--pf:#B45309;--fd:#2F6B3A;
---g1:#6f9a8d;--g2:#C3A062;--g3:#7A1C2E;--h1:#1C1917;--h2:#36260C;--on:#1C1917;--onfg:#F3E6C8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0A09;--fg:#FAF8F5;--mut:#a8a29e;--card:#171412;--line:#2b2622;--soft:#201c19;--gold:#C5A880;--gold2:#E5CE9F;--hd:rgba(12,10,9,.92);--g1:#6f9a8d;--g2:#D5BE93;--g3:#FF8FA3;--pf:#F4A261;--fd:#86CE96;--h1:#0C0A09;--h2:#2a2014;--on:#C5A880;--onfg:#1C1917}}
-:root[data-theme="dark"]{--bg:#0C0A09;--fg:#FAF8F5;--mut:#a8a29e;--card:#171412;--line:#2b2622;--soft:#201c19;--gold:#C5A880;--gold2:#E5CE9F;--hd:rgba(12,10,9,.92);--g1:#6f9a8d;--g2:#D5BE93;--g3:#FF8FA3;--pf:#F4A261;--fd:#86CE96;--h1:#0C0A09;--h2:#2a2014;--on:#C5A880;--onfg:#1C1917}
+--g1:#6f9a8d;--g2:#C3A062;--g3:#7A1C2E;--pr:#7A1C2E;--h1:#1C1917;--h2:#36260C;--on:#1C1917;--onfg:#F3E6C8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0A09;--fg:#FAF8F5;--mut:#a8a29e;--card:#171412;--line:#2b2622;--soft:#201c19;--gold:#C5A880;--gold2:#E5CE9F;--hd:rgba(12,10,9,.92);--g1:#6f9a8d;--g2:#D5BE93;--g3:#FF8FA3;--pr:#D47F73;--pf:#F4A261;--fd:#86CE96;--h1:#0C0A09;--h2:#2a2014;--on:#C5A880;--onfg:#1C1917}}
+:root[data-theme="dark"]{--bg:#0C0A09;--fg:#FAF8F5;--mut:#a8a29e;--card:#171412;--line:#2b2622;--soft:#201c19;--gold:#C5A880;--gold2:#E5CE9F;--hd:rgba(12,10,9,.92);--g1:#6f9a8d;--g2:#D5BE93;--g3:#FF8FA3;--pr:#D47F73;--pf:#F4A261;--fd:#86CE96;--h1:#0C0A09;--h2:#2a2014;--on:#C5A880;--onfg:#1C1917}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-variant-numeric:lining-nums;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
 .serif{font-family:"Playfair Display",Georgia,"Songti SC","Noto Serif SC",serif}
@@ -292,7 +292,7 @@ const MUL=[.6,1,1.4];
 const lv=id=>lvl[id]==null?1:lvl[id];
 const eff=(n,w)=>w*MUL[lv(n.id)];
 const comb=a=>1-a.reduce((m,w)=>m*(1-Math.min(.9,w/5)),1);
-const band=p=>p<.3?[0,'var(--g1)']:p<.65?[1,'var(--g2)']:[2,'var(--g3)'];
+const band=p=>p<.3?[0,'var(--g1)']:p<.65?[1,'var(--g2)']:[2,'var(--pr)'];
 const bn=p=>x(UI.bands[band(p)[0]]);
 const info=$('info');let tm;function say(t){info.innerHTML=t;info.style.display='block';clearTimeout(tm);tm=setTimeout(()=>info.style.display='none',9000)}
 const sid=id=>id=='K'?'K2':id;
