@@ -315,8 +315,11 @@ function toggleTheme(){const d=!isDark();document.documentElement.setAttribute('
 {let t='light';try{t=localStorage.getItem('na-theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)}
 function setL(l){lang=l;try{localStorage.setItem('na-lang',l)}catch(e){}document.documentElement.lang=l=='zh'?'zh-CN':'en';chrome();R()}
 function chrome(){$('eb').textContent=U('eb');$('ti').textContent=U('ti');$('dsc').innerHTML='<b>'+U('dscL')+(Z()?'：':':')+'</b> '+U('disc');$('bkb').textContent=U('bk');$('lE').classList.toggle('on',!Z());$('lZ').classList.toggle('on',Z());themeIcon();nav()}
-function nav(){$('nav').innerHTML=UI.tabs.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};nav();R()">${x(t)}</button>`).join('')}
+function nav(){$('nav').innerHTML=UI.tabs.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="navTap(${i})">${x(t)}</button>`).join('')}
 function R(){info.style.display='none';[lab,sym,med,atl,lib,env][tab]();scrollTo(0,0)}
+function toTop(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function navTap(i){if(i==tab){toTop();return}tab=i;nav();R()}
+document.querySelector('header').addEventListener('click',e=>{if(e.target.closest('button,a,input,select,textarea,label,[onclick]'))return;toTop()});
 /* ================= LAB ================= */
 function chipHtml(){const q=QS.trim().toLowerCase();
 return Object.keys(GR).map(g=>{const l=grpSort(N.filter(n=>n.g==g&&(!q||(n.id+n.n[0]+n.n[1]+n.a[0]+n.a[1]).toLowerCase().includes(q))));return l.length?`<div class="lbl">${x(GR[g])}</div><div class="chips">${l.map(n=>`<button class="nu ${sel.has(n.id)?'on':''}" onclick="tg('${n.id}')">${chipLab(n)}${x(n.a)?`<small>${x(n.a)}</small>`:''}</button>`).join('')}</div>`:''}).join('')||`<div class="empty">—</div>`}
